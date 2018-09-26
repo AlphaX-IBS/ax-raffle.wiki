@@ -1,9 +1,11 @@
 Here's the smart contract information of Raffle game.
 This contract was deployed on Ropsten testnet.
 
-**1. Contract owner:** 0x6De037bf6D5B933285711232330B933deafB16F5
+**1. Contract owner:** 
+0x6De037bf6D5B933285711232330B933deafB16F5
 
-**2. Contract address:** 0xC3Df8Fa863fdCEDAC0DbF4E2de05DE4AA3629bE7
+**2. Contract address:** 
+0xC3Df8Fa863fdCEDAC0DbF4E2de05DE4AA3629bE7
 
 **3. Contract ABI code:**
 
