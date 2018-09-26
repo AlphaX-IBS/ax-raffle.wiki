@@ -5,7 +5,7 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 0x6De037bf6D5B933285711232330B933deafB16F5
 
 **2. Contract address:** <br/>
-0xE4483257D47b658496F0EbE66109a42B2Cb9792E
+0x87a9c6810f8ca97fbdd3eff5eb395c54ccfb2c11
 
 **3. Contract ABI code:**<br/>
 [
