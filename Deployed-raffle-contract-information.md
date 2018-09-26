@@ -5,7 +5,7 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 0x6De037bf6D5B933285711232330B933deafB16F5
 
 **2. Contract address:** <br/>
-0xC3Df8Fa863fdCEDAC0DbF4E2de05DE4AA3629bE7
+0xE4483257D47b658496F0EbE66109a42B2Cb9792E
 
 **3. Contract ABI code:**<br/>
 [
@@ -46,73 +46,6 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		"type": "function"
 	},
 	{
-		"constant": false,
-		"inputs": [
-			{
-				"name": "_newOwnerAddr",
-				"type": "address"
-			}
-		],
-		"name": "changeOwner",
-		"outputs": [],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"constant": false,
-		"inputs": [],
-		"name": "deactivateGame",
-		"outputs": [],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"constant": false,
-		"inputs": [],
-		"name": "drawTicket",
-		"outputs": [],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"constant": false,
-		"inputs": [],
-		"name": "LCGRandom",
-		"outputs": [
-			{
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"constant": false,
-		"inputs": [],
-		"name": "prepareOpeningNextPot",
-		"outputs": [],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"name": "_deactive",
-				"type": "bool"
-			}
-		],
-		"name": "DeactivateGame",
-		"type": "event"
-	},
-	{
 		"anonymous": false,
 		"inputs": [
 			{
@@ -141,12 +74,29 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	},
 	{
 		"constant": false,
-		"inputs": [],
-		"name": "purchaseTicketsByEther",
+		"inputs": [
+			{
+				"name": "_newOwnerAddr",
+				"type": "address"
+			}
+		],
+		"name": "changeOwner",
 		"outputs": [],
-		"payable": true,
-		"stateMutability": "payable",
+		"payable": false,
+		"stateMutability": "nonpayable",
 		"type": "function"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": false,
+				"name": "_deactive",
+				"type": "bool"
+			}
+		],
+		"name": "DeactivateGame",
+		"type": "event"
 	},
 	{
 		"anonymous": false,
@@ -159,6 +109,24 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		],
 		"name": "ActivateGame",
 		"type": "event"
+	},
+	{
+		"constant": false,
+		"inputs": [],
+		"name": "deactivateGame",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
+		"inputs": [],
+		"name": "drawTicket",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
 	},
 	{
 		"constant": false,
@@ -230,20 +198,6 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		"type": "function"
 	},
 	{
-		"constant": false,
-		"inputs": [],
-		"name": "ticketNumberRandom",
-		"outputs": [
-			{
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
 		"inputs": [
 			{
 				"name": "_operatorAddress",
@@ -273,6 +227,11 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		"payable": false,
 		"stateMutability": "nonpayable",
 		"type": "constructor"
+	},
+	{
+		"payable": true,
+		"stateMutability": "payable",
+		"type": "fallback"
 	},
 	{
 		"constant": true,
@@ -467,63 +426,8 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	},
 	{
 		"constant": true,
-		"inputs": [
-			{
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"name": "potPlayerList",
-		"outputs": [
-			{
-				"name": "playerAddress",
-				"type": "address"
-			},
-			{
-				"name": "ticketStartNumber",
-				"type": "uint256"
-			},
-			{
-				"name": "ticketEndNumber",
-				"type": "uint256"
-			}
-		],
-		"payable": false,
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"constant": true,
 		"inputs": [],
 		"name": "potSellingPeriod",
-		"outputs": [
-			{
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"payable": false,
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"constant": true,
-		"inputs": [],
-		"name": "ticketNumberCeiling",
-		"outputs": [
-			{
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"payable": false,
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"constant": true,
-		"inputs": [],
-		"name": "totalWeiPot",
 		"outputs": [
 			{
 				"name": "",
