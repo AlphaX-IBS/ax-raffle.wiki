@@ -1,5 +1,5 @@
 Here's the smart contract information of Raffle game.
-This contract was deployed on Ropsten testnet.
+This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 
 **1. Contract owner:** <br/>
 0x6De037bf6D5B933285711232330B933deafB16F5
