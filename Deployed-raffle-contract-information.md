@@ -5,7 +5,7 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 0x6De037bf6D5B933285711232330B933deafB16F5
 
 **2. Contract address:** <br/>
-0xc3107f4132bbdf28c9345dd7faedc8c3e170ac08
+0x992e28ca6e3546d5dd04a18aa5af01ad8cb5f78b
 
 **3. Contract ABI code:**<br/>
 [
@@ -52,11 +52,29 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 				"type": "address"
 			},
 			{
+				"name": "totalTickets",
+				"type": "uint256"
+			},
+			{
 				"name": "ticketStartNumber",
 				"type": "uint256"
 			},
 			{
 				"name": "ticketEndNumber",
+				"type": "uint256"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [],
+		"name": "lengthOfpotPlayerTicketList",
+		"outputs": [
+			{
+				"name": "",
 				"type": "uint256"
 			}
 		],
@@ -86,7 +104,25 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	{
 		"constant": false,
 		"inputs": [],
+		"name": "prepareOpeningNextPot",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
+		"inputs": [],
 		"name": "activateGame",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
+		"inputs": [],
+		"name": "unpause",
 		"outputs": [],
 		"payable": false,
 		"stateMutability": "nonpayable",
@@ -95,7 +131,59 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	{
 		"constant": true,
 		"inputs": [],
+		"name": "totalPotPlayers",
+		"outputs": [
+			{
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [
+			{
+				"name": "account",
+				"type": "address"
+			}
+		],
+		"name": "isPauser",
+		"outputs": [
+			{
+				"name": "",
+				"type": "bool"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [],
 		"name": "potOpenedTimestamp",
+		"outputs": [
+			{
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [
+			{
+				"name": "",
+				"type": "address"
+			}
+		],
+		"name": "potPlayerIndexes",
 		"outputs": [
 			{
 				"name": "",
@@ -137,12 +225,7 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 			}
 		],
 		"name": "setPotOpenParams",
-		"outputs": [
-			{
-				"name": "",
-				"type": "bool"
-			}
-		],
+		"outputs": [],
 		"payable": false,
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -155,6 +238,20 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 			{
 				"name": "",
 				"type": "uint256"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [],
+		"name": "paused",
+		"outputs": [
+			{
+				"name": "",
+				"type": "bool"
 			}
 		],
 		"payable": false,
@@ -191,16 +288,42 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	},
 	{
 		"constant": true,
-		"inputs": [],
-		"name": "lengthOfPotPlayerList",
-		"outputs": [
+		"inputs": [
 			{
 				"name": "",
 				"type": "uint256"
 			}
 		],
+		"name": "potPlayerTicketList",
+		"outputs": [
+			{
+				"name": "playerAddress",
+				"type": "address"
+			},
+			{
+				"name": "totalTickets",
+				"type": "uint256"
+			},
+			{
+				"name": "ticketStartNumber",
+				"type": "uint256"
+			},
+			{
+				"name": "ticketEndNumber",
+				"type": "uint256"
+			}
+		],
 		"payable": false,
 		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": false,
+		"inputs": [],
+		"name": "renouncePauser",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
 		"type": "function"
 	},
 	{
@@ -219,6 +342,33 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	},
 	{
 		"constant": false,
+		"inputs": [],
+		"name": "renounceOwnership",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
+		"inputs": [
+			{
+				"name": "_player",
+				"type": "address"
+			},
+			{
+				"name": "_numberOfTickets",
+				"type": "uint256"
+			}
+		],
+		"name": "updatePotPlayerList",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
 		"inputs": [
 			{
 				"name": "_weiPerTicket",
@@ -230,12 +380,30 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 			}
 		],
 		"name": "setPotSaleParams",
-		"outputs": [
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
+		"inputs": [
 			{
-				"name": "",
-				"type": "bool"
+				"name": "account",
+				"type": "address"
 			}
 		],
+		"name": "addPauser",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
+		"inputs": [],
+		"name": "pause",
+		"outputs": [],
 		"payable": false,
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -248,6 +416,20 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 			{
 				"name": "",
 				"type": "address"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [],
+		"name": "isOwner",
+		"outputs": [
+			{
+				"name": "",
+				"type": "bool"
 			}
 		],
 		"payable": false,
@@ -284,13 +466,8 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	},
 	{
 		"constant": false,
-		"inputs": [
-			{
-				"name": "_newOwnerAddr",
-				"type": "address"
-			}
-		],
-		"name": "changeOwner",
+		"inputs": [],
+		"name": "purchaseTicketsByEther",
 		"outputs": [],
 		"payable": false,
 		"stateMutability": "nonpayable",
@@ -305,12 +482,7 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 			}
 		],
 		"name": "setOperatorWalletAddress",
-		"outputs": [
-			{
-				"name": "",
-				"type": "bool"
-			}
-		],
+		"outputs": [],
 		"payable": false,
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -359,6 +531,20 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	},
 	{
 		"constant": false,
+		"inputs": [
+			{
+				"name": "newOwner",
+				"type": "address"
+			}
+		],
+		"name": "transferOwnership",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"constant": false,
 		"inputs": [],
 		"name": "deactivateGame",
 		"outputs": [],
@@ -378,7 +564,7 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		"outputs": [
 			{
 				"name": "",
-				"type": "uint256[]"
+				"type": "uint256[100]"
 			}
 		],
 		"payable": false,
@@ -533,6 +719,71 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 			}
 		],
 		"name": "DrawTicket",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [],
+		"name": "Paused",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [],
+		"name": "Unpaused",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"name": "account",
+				"type": "address"
+			}
+		],
+		"name": "PauserAdded",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"name": "account",
+				"type": "address"
+			}
+		],
+		"name": "PauserRemoved",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"name": "previousOwner",
+				"type": "address"
+			}
+		],
+		"name": "OwnershipRenounced",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"name": "previousOwner",
+				"type": "address"
+			},
+			{
+				"indexed": true,
+				"name": "newOwner",
+				"type": "address"
+			}
+		],
+		"name": "OwnershipTransferred",
 		"type": "event"
 	}
 ]
