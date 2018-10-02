@@ -5,7 +5,7 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 0x6De037bf6D5B933285711232330B933deafB16F5
 
 **2. Contract address:** <br/>
-0x47f52368f5853f8549c708cbf14ac54051daf050
+0xfc5c330A2434d21b36bbAB142eC0a4c66Be89D92
 
 **3. Contract ABI code:**<br/>
 [
@@ -36,36 +36,40 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		"type": "function"
 	},
 	{
-		"constant": false,
+		"anonymous": false,
 		"inputs": [
 			{
+				"indexed": true,
+				"name": "previousOwner",
+				"type": "address"
+			}
+		],
+		"name": "OwnershipRenounced",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
 				"name": "account",
 				"type": "address"
 			}
 		],
-		"name": "addPauser",
-		"outputs": [],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
+		"name": "PauserRemoved",
+		"type": "event"
 	},
 	{
-		"constant": false,
-		"inputs": [],
-		"name": "deactivateGame",
-		"outputs": [],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"constant": false,
-		"inputs": [],
-		"name": "drawTicket",
-		"outputs": [],
-		"payable": false,
-		"stateMutability": "nonpayable",
-		"type": "function"
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"name": "account",
+				"type": "address"
+			}
+		],
+		"name": "PauserAdded",
+		"type": "event"
 	},
 	{
 		"anonymous": false,
@@ -75,8 +79,13 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 	},
 	{
 		"constant": false,
-		"inputs": [],
-		"name": "pause",
+		"inputs": [
+			{
+				"name": "account",
+				"type": "address"
+			}
+		],
+		"name": "addPauser",
 		"outputs": [],
 		"payable": false,
 		"stateMutability": "nonpayable",
@@ -167,40 +176,31 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		"type": "event"
 	},
 	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": true,
-				"name": "previousOwner",
-				"type": "address"
-			}
-		],
-		"name": "OwnershipRenounced",
-		"type": "event"
+		"constant": false,
+		"inputs": [],
+		"name": "deactivateGame",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
 	},
 	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": true,
-				"name": "account",
-				"type": "address"
-			}
-		],
-		"name": "PauserRemoved",
-		"type": "event"
+		"constant": false,
+		"inputs": [],
+		"name": "drawTicket",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
 	},
 	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": true,
-				"name": "account",
-				"type": "address"
-			}
-		],
-		"name": "PauserAdded",
-		"type": "event"
+		"constant": false,
+		"inputs": [],
+		"name": "pause",
+		"outputs": [],
+		"payable": false,
+		"stateMutability": "nonpayable",
+		"type": "function"
 	},
 	{
 		"constant": false,
@@ -442,6 +442,34 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 		"constant": true,
 		"inputs": [],
 		"name": "getPotStatus",
+		"outputs": [
+			{
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [],
+		"name": "getWeiFee",
+		"outputs": [
+			{
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"payable": false,
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"constant": true,
+		"inputs": [],
+		"name": "getWeiPrize",
 		"outputs": [
 			{
 				"name": "",
