@@ -4,10 +4,13 @@ This contract was deployed on Ropsten testnet https://ropsten.infura.io/
 **1. Contract owner:** <br/>
 0x48b2F0F0b403B29667E7a54775451873d927185a
 
-**2. Contract address:** <br/>
+**2. Contract owner:** <br/>
+0xd15157BB4F2C7282aDce352baD9A8e72CaF0294B
+
+**3. Contract address:** <br/>
 0x19D68a512c39dc89A0028160c781913968c190EC
 
-**3. Contract ABI code:**<br/>
+**4. Contract ABI code:**<br/>
 [
     {
       "constant": true,
